@@ -129,7 +129,7 @@ curl -X POST http://localhost:8000/predict/mobilenet -F "file=@photo.jpg"
 
 ```json
 {
-  "model": "YOLO26n",
+  "model": "YOLO11",
   "total": 1,
   "with_mask": 1,
   "without_mask": 0,
