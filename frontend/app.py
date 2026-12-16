@@ -60,19 +60,19 @@ with st.sidebar:
 def clear_stream(stop=False):
     if stop and st.session_state.stream_id:
         try: requests.post(f"{api_url}/stream/yolo-video/{st.session_state.stream_id}/stop", timeout=10)
-        except: pass
+        except requests.RequestException: pass
     st.session_state.stream_id = st.session_state.stream_url = st.session_state.stream_sig = None
 
 def api_post(url, files, timeout=60):
     try:
-        r = requests.post(url, files=files, timeout=timeout); r.raise_for_status(); return r.json()
+        resp = requests.post(url, files=files, timeout=timeout); resp.raise_for_status(); return resp.json()
     except requests.exceptions.ConnectionError: st.error("Could not connect to the API."); st.stop()
-    except requests.exceptions.HTTPError as e:  st.error(f"API error: {e}");             st.stop()
-    except Exception as e:                      st.error(f"Unexpected error: {e}");       st.stop()
+    except requests.exceptions.HTTPError as err: st.error(f"API error: {err}");          st.stop()
+    except (requests.RequestException, ValueError) as err: st.error(f"Unexpected error: {err}"); st.stop()
 
 
-def show_image(container, image):
-    container.image(image, **IMAGE_DISPLAY_KWARGS)
+def show_image(container, img):
+    container.image(img, **IMAGE_DISPLAY_KWARGS)
 
 
 # ── Main ───────────────────────────────────────────────────────────────────────
@@ -103,7 +103,7 @@ if is_video:
     st.subheader("Video Preview"); st.video(file_bytes); st.caption(uploaded.name)
     c1, c2 = st.columns(2)
     start = c1.button("Start Annotated Playback", type="primary")
-    stop  = c2.button("Stop Playback")
+    stop_clicked = c2.button("Stop Playback")
 
     if start:
         clear_stream(stop=True)
@@ -114,7 +114,7 @@ if is_video:
         st.session_state.stream_sig = file_sig
         st.rerun()
 
-    if stop:
+    if stop_clicked:
         clear_stream(stop=True); st.rerun()
 
     if st.session_state.stream_id and st.session_state.stream_sig == file_sig:

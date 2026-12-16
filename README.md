@@ -12,6 +12,15 @@ Related notebooks:
 - [Mask detection using MobileNet notebook](https://colab.research.google.com/drive/1dTv1GSZkwF0OM8sBwFXUcaxVkzFbz04g?usp=sharing)
 - [Mask detector using YOLO notebook](https://colab.research.google.com/drive/1BiQw_EBlPL5y71P5ayZqEKyCcCGkOd4g?usp=sharing)
 
+
+## Screenshots
+
+**Streamlit app: YOLO11 on a group photo, every face checked**
+![Streamlit app: YOLO11 on a group photo, every face checked](docs/screenshots/yolo_image.png)
+
+**Uploaded video streamed back with YOLO boxes frame by frame**
+![Uploaded video streamed back with YOLO boxes frame by frame](docs/screenshots/video_playback.png)
+
 ## Project Structure
 
 ```text

@@ -5,6 +5,6 @@ format:
 	black backend/*.py frontend/*.py
 
 lint:
-	pylint --disable=R,C backend/*.py frontend/*.py
+	pylint --disable=R,C --generated-members="cv2.*,tf.keras.*" backend/*.py frontend/*.py
 
 all: install format lint
