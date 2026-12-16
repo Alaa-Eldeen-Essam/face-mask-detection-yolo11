@@ -1,5 +1,5 @@
 # Face Mask Detector - MobileNetV2 + YOLO + FastAPI + Streamlit
-[![CNN_Assignment_DEBI_CI/CD](https://github.com/Alaa-Eldeen-Essam/DEBI_CNN_assignement/actions/workflows/main.yml/badge.svg)](https://github.com/Alaa-Eldeen-Essam/DEBI_CNN_assignement/actions/workflows/main.yml)
+[![CI](https://github.com/Alaa-Eldeen-Essam/face-mask-detection-yolo11/actions/workflows/main.yml/badge.svg)](https://github.com/Alaa-Eldeen-Essam/face-mask-detection-yolo11/actions/workflows/main.yml)
 
 This repository contains a face-mask detection demo with two inference paths:
 
